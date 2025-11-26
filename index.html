@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIATOR REVOLUTION</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d0d0d;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #d40000;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .alerta {
+            background: #ffcc00;
+            color: #000;
+            padding: 12px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h2 {
+            color: #ff2a2a;
+            text-align: center;
+        }
+
+        .planos {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .plano {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .plano h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #ff4040;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff0000;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    AVIATOR REVOLUTION
+</header>
+
+<div class="alerta">
+    ⚠️ Ative o seu aplicativo para começar a usar
+</div>
+
+<div class="container">
+    <h2>PLANOS DE PAGAMENTO (MozPay)</h2>
+
+    <div class="planos">
+
+        <div class="plano">
+            <h3>Plano 2 Dias – 250 MT</h3>
+            <button onclick="pagar(250)">Pagar 250 MT</button>
+        </div>
+
+        <div class="plano">
+            <h3>Plano Semanal – 550 MT</h3>
+            <button onclick="pagar(550)">Pagar 550 MT</button>
+        </div>
+
+        <div class="plano">
+            <h3>Plano Mensal – 1500 MT</h3>
+            <button onclick="pagar(1500)">Pagar 1500 MT</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    async function pagar(valor) {
+        try {
+            alert("A gerar pagamento... Aguarde.");
+
+            const response = await fetch("https://api.mozpay.co.mz/api/v1/payments", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer 5b7b9043-2b92-4b46-804e-3f568caf286e"
+                },
+                body: JSON.stringify({
+                    amount: valor,
+                    currency: "MZN",
+                    reference: "Pagamento Aviator Revolution",
+                    callback_url: "https://seusite.com/callback"
+                })
+            });
+
+            const pagamento = await response.json();
+
+            if (pagamento.payment_url) {
+                window.location.href = pagamento.payment_url;
+            } else {
+                alert("Erro ao gerar pagamento MozPay.");
+            }
+
+        } catch (error) {
+            alert("Erro de comunicação com MozPay.");
+            console.log(error);
+        }
+    }
+</script>
+
+</body>
+</html>
